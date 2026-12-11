@@ -40,6 +40,7 @@ const enum PartRole {
   CAT_EAR = 18,
   HEAD_FIN = 19,
   MAID_HEADDRESS = 20,
+  GLASSES = 52,
   EAR = 21,
   FACE_BASE = 22,
   FACE_EXTRA = 23,
@@ -508,6 +509,9 @@ function classifyPartRole(meta: Live2DPartMeta): {
   if (id.startsWith('head_fin_L') || id.startsWith('head_fin_R') || id.startsWith('fin_L') || id.startsWith('fin_R')) {
     sideSign = id.includes('_L') ? 1 : -1;
     return { role: PartRole.HEAD_FIN, sideSign, isExactId: id === 'head_fin_L' || id === 'head_fin_R' };
+  }
+  if (id === 'glasses' || id.startsWith('glasses_') || id.startsWith('prop_glasses')) {
+    return { role: PartRole.GLASSES, sideSign: 0, isExactId: id === 'glasses' };
   }
   if (id.startsWith('maid_headdress') || id.startsWith('headdress_') || id.startsWith('bow_head_')) {
     return { role: PartRole.MAID_HEADDRESS, sideSign, isExactId: id === 'maid_headdress' || id === 'maid_headdress_base' };
@@ -2216,6 +2220,12 @@ export class Live2DWebGLRenderer {
         }
         case PartRole.NOSE: {
           this.applyHeadTransformInPlace(x, y, 0.88, 0.78, 0.04);
+          x = this.tmpX;
+          y = this.tmpY;
+          break;
+        }
+        case PartRole.GLASSES: {
+          this.applyHeadTransformInPlace(x, y, 0.84, 0.76, 0.045);
           x = this.tmpX;
           y = this.tmpY;
           break;
